@@ -1,0 +1,32 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Autor {
+  id             Int     @id @default(autoincrement())
+  nome           String  @db.VarChar(100)
+  pais           String? @db.VarChar(50)
+  anoNascimento  Int?    @map("ano_nascimento")
+
+  livros Livro[]
+
+  @@map("autores")
+}
+
+model Livro {
+  id             Int      @id @default(autoincrement())
+  titulo         String   @db.VarChar(150)
+  anoPublicacao  Int?     @map("ano_publicacao")
+  preco          Decimal? @db.Decimal(10, 2)
+  autorId        Int?     @map("autor_id")
+
+  autor Autor? @relation(fields: [autorId], references: [id])
+
+  @@map("livros")
+}

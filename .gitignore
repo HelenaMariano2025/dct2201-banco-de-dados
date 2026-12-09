@@ -1,2 +1,3 @@
 .env
 setup.local.sql
+node_modules/

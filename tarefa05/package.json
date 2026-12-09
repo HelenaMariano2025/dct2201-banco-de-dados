@@ -1,0 +1,23 @@
+{
+  "name": "tarefa05",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "driver:inserir": "node driver-direto/inserir-dados.js",
+    "driver:consultar": "node driver-direto/consultar-livros.js",
+    "orm:inserir": "node orm-prisma/inserir-dados.js",
+    "orm:consultar": "node orm-prisma/consultar-livros.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^18.0.10",
+    "mysql2": "^3.26.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.3"
+  }
+}
